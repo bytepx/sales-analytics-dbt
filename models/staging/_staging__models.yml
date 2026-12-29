@@ -1,0 +1,133 @@
+
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Cleaned and standardized customer records."
+    columns:
+      - name: customer_id
+        description: "Unique identifier for each customer."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_name
+        description: "Standardized customer name."
+
+      - name: city
+        description: "Customer city in lowercase."
+
+      - name: email
+        description: "Customer email address in lowercase."
+
+  - name: stg_product
+    description: "Cleaned product records."
+    columns:
+      - name: product_id
+        description: "Unique identifier for each product."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: product_name
+        description: "Standardized product name."
+
+      - name: category
+        description: "Category in lowercase."
+
+      - name: price
+        description: "Price of the product."
+
+  - name: stg_orders
+    description: "Cleaned customer order records."
+    columns:
+      - name: order_id
+        description: "Unique identifier for each order."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: customer_id
+        description: "Unique identifier for each customer."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_customers')
+                field: customer_id
+
+      - name: order_date
+        description: "Date on which order placed."
+
+      - name: order_status
+        description: "Status of the order placed."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['delivered', 'pending', 'cancelled']
+
+  - name: stg_order_items
+    description: "Cleaned individual order line items."
+    columns:
+      - name: order_item_id
+        description: "Unique identifier for each order item."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        description: "Unique identifier for each order."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: product_id
+        description: "Unique identifier for each product."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_product')
+                field: product_id
+
+      - name: quantity
+        description: "Quantity ordered."
+
+      - name: unit_price
+        description: "Price per unit ordered."
+
+  - name: stg_payments
+    description: "Cleaned payment transaction records."
+    columns:
+      - name: payment_id
+        description: "Unique identifier for each payment."
+        data_tests:
+          - not_null
+          - unique
+
+      - name: order_id
+        description: "Unique identifier for each order."
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_orders')
+                field: order_id
+
+      - name: amount
+        description: "Payment made."
+
+      - name: payment_status
+        description: "Payment processed status."
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['success', 'failed', 'pending']
+
+      - name: payment_date
+        description: "Date on which payment made."

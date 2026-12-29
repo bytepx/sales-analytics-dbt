@@ -1,0 +1,21 @@
+sources:
+  - name: raw
+    database: sales_analytics
+    schema: raw
+    description: "Raw sales data loaded from the training SQL dump."
+
+    tables:
+      - name: customers
+        description: "Raw customer records."
+
+      - name: products
+        description: "Raw product records."
+
+      - name: orders
+        description: "Raw order records."
+
+      - name: order_items
+        description: "Raw order line item records."
+
+      - name: payments
+        description: "Raw payment records."
